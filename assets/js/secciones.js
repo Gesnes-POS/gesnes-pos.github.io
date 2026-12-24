@@ -11,20 +11,6 @@
     })
   })
 
-  // El WhatsApp flotante se quita donde ya hay un botón de WhatsApp a la vista
-  if (window.IntersectionObserver) {
-    var flotante = document.querySelector('.flotante')
-    var aLaVista = []
-    var ojo = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (e) {
-        aLaVista = aLaVista.filter(function (x) { return x !== e.target })
-        if (e.isIntersecting) aLaVista.push(e.target)
-      })
-      flotante.classList.toggle('fuera', aLaVista.length > 0)
-    })
-    ;[].forEach.call(document.querySelectorAll('.boton-linea, .escena, .tablilla'), function (x) { ojo.observe(x) })
-  }
-
   // De la libreta a Gesnes: al llegar a cada fila pasa el escáner y la cifra sube, una sola vez
   if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   function miles(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, '.') }

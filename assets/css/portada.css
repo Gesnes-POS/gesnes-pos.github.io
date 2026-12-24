@@ -66,7 +66,8 @@ a:focus:not(:focus-visible), button:focus:not(:focus-visible), summary:focus:not
 .menu { display: none; }
 html:not(.js) .menu { display: flex; }
 .menu a { display: block; padding: 12px 16px; text-decoration: none; }
-.menu-boton { min-height: 44px; padding: 0 10px; border: 1px solid var(--petroleo-claro); border-radius: var(--radio); background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+.menu-boton { width: 48px; min-height: 44px; padding: 0; border: 1px solid var(--petroleo-claro); border-radius: var(--radio); background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+.rayas { display: block; width: 22px; height: 2px; margin: 0 auto; background: currentColor; box-shadow: 0 -7px 0 currentColor, 0 7px 0 currentColor; }
 html:not(.js) .menu-boton { display: none; }
 .menu.abierto { position: absolute; top: 100%; right: 16px; left: 16px; display: block; padding: 8px 0; border-radius: var(--radio); background: var(--blanco); color: var(--petroleo); box-shadow: var(--sombra); font-weight: 700; }
 /* Sin JavaScript no hay botón de menú: los enlaces bajan a su propia línea */
@@ -113,14 +114,14 @@ h1 { font-size: 11.4vw; font-style: italic; font-weight: 900; line-height: 1.05;
 .fondo-escena { position: absolute; top: 12%; right: -20%; bottom: 0; left: 4%; background: linear-gradient(180deg, var(--petroleo-vivo), var(--petroleo)); transform: skewX(-12deg); }
 .vendedora { position: absolute; z-index: 1; bottom: -5%; left: 2%; width: auto; max-width: none; height: 101%; }
 .partes { position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; left: 0; }
-.parte .laptop { position: absolute; right: -2.3%; bottom: 0; width: 52.6%; }
-.parte .telefono { position: absolute; right: -1%; bottom: 0; width: 17%; }
+.parte .laptop { position: absolute; right: -1.3%; bottom: 0; width: 52.6%; }
+.parte .telefono { position: absolute; right: 0; bottom: 0; width: 17%; }
 .laptop img { width: 93.6%; margin: 0 auto; padding: 1.5%; border-radius: 10px 10px 0 0; background: #14181A; box-shadow: 0 0 0 2px #A7AFAC; }
 .laptop::after { content: ""; display: block; padding-top: 13.8%; background: url("../marca/teclado.svg") 0 0 / 100% 100% no-repeat; }
 .telefono { padding: 0.6%; border-radius: 11% / 5.1%; background: #14181A; box-shadow: 0 0 0 1px #59666A, 0 12px 28px rgba(0, 0, 0, 0.35); }
 .telefono img { width: 100%; border-radius: 8.5% / 3.9%; }
 .ficha { position: absolute; z-index: 2; padding: 12px 16px; border-radius: var(--radio); background: var(--blanco); color: var(--carbon); box-shadow: var(--sombra); }
-.ficha-a { top: 38%; left: -2%; }
+.ficha-a { top: 38%; left: 0; }
 .ficha-b { top: 15%; right: 0; }
 .ficha-titulo { display: flex; align-items: center; font-size: 15px; font-weight: 700; white-space: nowrap; }
 .ficha-titulo .icono { width: 20px; height: 20px; margin-right: 8px; }
@@ -172,6 +173,8 @@ h3 { font-size: 26px; font-weight: 700; line-height: 1.2; }
 .visor-botones button { display: flex; align-items: center; min-height: 56px; padding: 8px 12px; border: 0; border-radius: var(--radio); background: var(--marfil); color: var(--petroleo); box-shadow: 0 5px 0 var(--petroleo-claro); font: inherit; font-size: 17px; font-weight: 700; line-height: 1.15; text-align: left; cursor: pointer; transition: transform 120ms var(--salida), box-shadow 120ms var(--salida), background-color 150ms ease; }
 .visor-botones .icono { margin-right: 10px; }
 .visor-botones button[aria-pressed="true"] { background: var(--terracota); color: var(--blanco); box-shadow: 0 1px 0 #7A3216; transform: translateY(4px); }
+/* Con los botones en rejilla, el elegido no baja: parecía descolocado junto a su vecino */
+@media (max-width: 959px) { .visor-botones button[aria-pressed="true"] { box-shadow: 0 5px 0 #7A3216; transform: none; } }
 .visor-botones button:focus { outline-color: var(--marfil); }
 .pantalla { margin-top: 40px; }
 .pantalla h3 { font-size: 36px; font-style: italic; font-weight: 900; line-height: 1.05; letter-spacing: -0.015em; }
@@ -214,7 +217,7 @@ h3 { font-size: 26px; font-weight: 700; line-height: 1.2; }
 .descargas a { display: flex; align-items: center; min-height: 68px; padding: 10px 14px; border-radius: var(--radio); background: var(--noche); color: var(--marfil); font-size: 14px; line-height: 1.25; text-decoration: none; }
 .descargas .icono { width: 28px; height: 28px; margin-right: 12px; color: var(--terracota-luz); }
 .descargas strong { font-size: 19px; }
-.android .para-windows { display: none; }
+.sin-windows .para-windows { display: none; }
 @media (max-width: 349px) { .descargas a { padding: 10px 8px; } .descargas .icono { margin-right: 8px; } }
 
 /* Plan */
@@ -251,9 +254,6 @@ h3 { font-size: 26px; font-weight: 700; line-height: 1.2; }
 
 .flotante { position: fixed; right: 16px; bottom: 16px; z-index: 9; display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; background: #128C7E; color: var(--blanco); box-shadow: 0 0 0 3px var(--blanco), 0 10px 24px rgba(11, 35, 41, 0.4); }
 .flotante .icono { width: 32px; height: 32px; }
-/* En la portada y en el plan ya hay un botón de WhatsApp: ahí se quita para no tapar nada */
-.flotante { transition: opacity 180ms var(--salida), visibility 0s; }
-.flotante.fuera { visibility: hidden; opacity: 0; transition: opacity 120ms var(--salida), visibility 0s 120ms; }
 
 /* Botones oscuros sobre marfil: el anillo de foco tiene que ser oscuro */
 .descargas a:focus, .tablilla .boton:focus, .flotante:focus { outline-color: var(--petroleo); }
@@ -427,13 +427,13 @@ h3 { font-size: 26px; font-weight: 700; line-height: 1.2; }
 .avisos { display: grid; grid-gap: 36px; gap: 36px; }
 .avisos h2, .privacidad h2 { display: flex; align-items: center; font-size: 26px; font-style: normal; font-weight: 700; line-height: 1.2; letter-spacing: 0; }
 .avisos p, .privacidad p { max-width: 36em; margin-top: 8px; color: var(--carbon); }
-.avisos .boton-linea, .privacidad .boton-linea { max-width: 330px; margin-top: 20px; }
+.avisos .boton-linea, .privacidad .boton-linea { max-width: 420px; margin-top: 20px; }
 .parar { padding: 20px; border-radius: var(--radio); background: var(--blanco); box-shadow: var(--sombra); }
 .parar .icono { margin-right: 10px; color: var(--terracota); }
 .pie { margin-top: 48px; }
 .pie a { display: inline-block; padding: 10px 0; }
 .privacidad p + h2 { margin-top: 36px; }
-.cartel { position: fixed; z-index: 11; right: 12px; bottom: 12px; left: 12px; max-width: 420px; max-height: calc(100% - 24px); margin-left: auto; padding: 20px; overflow: auto; border-top: 10px solid var(--terracota-vivo); border-radius: var(--radio); background: var(--blanco); color: var(--carbon); box-shadow: var(--sombra); }
+.cartel { position: fixed; z-index: 11; right: 16px; bottom: 16px; left: 16px; max-width: 420px; max-height: calc(100% - 24px); margin-left: auto; padding: 20px; overflow: auto; border-top: 10px solid var(--terracota-vivo); border-radius: var(--radio); background: var(--blanco); color: var(--carbon); box-shadow: var(--sombra); }
 .cartel h2 { color: var(--petroleo); font-size: 28px; outline: none; }
 .cartel p { margin-top: 8px; }
 .cartel .solo-android { display: none; }
@@ -450,7 +450,7 @@ h3 { font-size: 26px; font-weight: 700; line-height: 1.2; }
 .cartel-botones :last-child { margin-left: 12px; border-color: var(--petroleo); background: transparent; color: var(--petroleo); }
 .cartel button:focus, .cartel a:focus, .cartel input:focus { outline: 3px solid var(--petroleo); outline-offset: 2px; }
 @media (min-width: 600px) { .pagina h1 { font-size: 60px; } }
-@media (min-width: 760px) { .bajadas, .avisos { grid-template-columns: 1fr 1fr; } .android .bajadas { grid-template-columns: minmax(0, 480px); } .bajar { padding: 28px; } }
+@media (min-width: 760px) { .bajadas, .avisos { grid-template-columns: 1fr 1fr; } .sin-windows .bajadas { grid-template-columns: minmax(0, 480px); } .bajar { padding: 28px; } }
 @media (min-width: 960px) { .pagina { padding: 128px 0 88px; } .pagina::before { height: 44px; background-size: 96px 44px; } .pagina h1 { font-size: 84px; } .pagina ~ .seccion { padding: 128px 0 112px; } }
 
 /* Tutoriales */

@@ -4,14 +4,18 @@
   var raiz = document.documentElement
   raiz.classList.add('js')
 
-  var APK = 'https://github.com/Gesnes-POS/gesnes-pos.github.io/releases/download/v0.20.29/Gesnes.apk'
+  var APK = 'descargas/0.20.29/Gesnes.apk'
 
   // Sistema y peso según el aparato. En Android todo es para Android y los botones bajan la APK directamente;
-  // en Windows hay un enlace a la otra. Si no se reconoce (iPhone, Mac…), se queda el texto del HTML.
+  // en iPhone y iPad tampoco se ofrece Windows: ese enlace es de github.com y allí abre la app de GitHub;
+  // en Windows hay un enlace a la otra. Si no se reconoce (Mac…), se queda el texto del HTML.
   function ponerNota() {
     var ua = navigator.userAgent
     var android = /Android/i.test(ua)
     var nota = document.getElementById('nota-descarga') // solo está en la portada
+    // El iPad dice ser un Mac, pero los Mac no tienen pantalla táctil
+    var iphone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+    if (android || iphone) raiz.classList.add('sin-windows')
     if (android) {
       if (nota) nota.textContent = 'Android 9 o posterior · 19\u00a0MB'
       raiz.classList.add('android')
@@ -113,12 +117,14 @@
   // Para verla en el PC: abrir descargar.html#cartel y tocar una descarga.
   function prepararCartel() {
     var pregunta = location.protocol === 'file:' && location.hash === '#cartel'
+    var iphone = raiz.classList.contains('sin-windows') && !raiz.classList.contains('android')
     var cartel = document.createElement('form')
     cartel.className = 'cartel'
     cartel.setAttribute('role', 'dialog')
     cartel.setAttribute('aria-labelledby', 'cartel-titulo')
     cartel.innerHTML = '<h2 id="cartel-titulo" tabindex="-1">Gesnes se está bajando.</h2>' +
-      '<p>Cuando termine, ábrela para instalarla.</p>' +
+      (iphone ? '<p>Gesnes no funciona en iPhone. Pásala a un teléfono Android para instalarla.</p>'
+        : '<p>Cuando termine, ábrela para instalarla.</p>') +
       '<p class="solo-android">Te pedirá permiso para instalar apps desde el navegador. Dáselo, instala Gesnes y quítaselo después.</p>' +
       (pregunta ? '<fieldset><legend>¿Cómo nos conociste?</legend>' +
       '<label><input type="radio" name="origen" value="Instagram">Instagram</label>' +
