@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gesnes-pos.github.io/sitemap.xml
