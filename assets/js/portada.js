@@ -4,7 +4,7 @@
   var raiz = document.documentElement
   raiz.classList.add('js')
 
-  var APK = 'descargas/0.20.29/Gesnes.apk'
+  var APK = 'descargas/0.20.30/Gesnes.apk'
 
   // Sistema y peso según el aparato. En Android los botones bajan la APK directamente y la de Windows queda en Descargar;
   // en iPhone y iPad la de Windows se anuncia sin enlace: es de github.com y allí abre la app de GitHub;
