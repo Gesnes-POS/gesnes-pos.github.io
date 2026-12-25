@@ -6,7 +6,7 @@
 
   var APK = 'descargas/0.20.29/Gesnes.apk'
 
-  // Sistema y peso según el aparato. En Android todo es para Android y los botones bajan la APK directamente;
+  // Sistema y peso según el aparato. En Android los botones bajan la APK directamente y la de Windows queda en Descargar;
   // en iPhone y iPad la de Windows se anuncia sin enlace: es de github.com y allí abre la app de GitHub;
   // en Windows hay un enlace a la otra. Si no se reconoce (Mac…), se queda el texto del HTML.
   function ponerNota() {
@@ -26,19 +26,17 @@
       }
     }
     if (android) {
-      if (nota) nota.textContent = 'Android 9 o posterior · 19\u00a0MB'
       raiz.classList.add('android')
       ;[].forEach.call(document.querySelectorAll('a[href="descargar.html"]'), function (a) {
         a.setAttribute('href', APK)
         a.setAttribute('download', '')
       })
-      return
     }
-    if (!nota || !/Windows NT/i.test(ua)) return
-    nota.textContent = 'Windows · 126\u00a0MB · '
+    if (!nota || !(android || /Windows NT/i.test(ua))) return
+    nota.textContent = android ? 'Android 9 o posterior · 19\u00a0MB · ' : 'Windows · 126\u00a0MB · '
     var otro = document.createElement('a')
     otro.href = 'descargar.html'
-    otro.textContent = 'También para Android'
+    otro.textContent = android ? 'También para Windows' : 'También para Android'
     nota.appendChild(otro)
   }
 
@@ -164,6 +162,12 @@
     ;[].forEach.call(document.querySelectorAll('a[download]'), function (a) {
       a.addEventListener('click', function () {
         volver = a
+        // En un Android, la de Windows no se abre ahí: hay que llevarla a la computadora
+        var ajena = raiz.classList.contains('android') && !!a.closest('.para-windows')
+        cartel.classList.toggle('para-pc', ajena)
+        if (!iphone) cartel.querySelector('p').textContent = ajena
+          ? 'Cuando termine, pásala a una computadora con Windows para instalarla.'
+          : 'Cuando termine, ábrela para instalarla.'
         document.body.appendChild(cartel)
         cartel.querySelector('h2').focus()
       })

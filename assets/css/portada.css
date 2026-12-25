@@ -217,7 +217,8 @@ h3 { font-size: 26px; font-weight: 700; line-height: 1.2; }
 .descargas a { display: flex; align-items: center; min-height: 68px; padding: 10px 14px; border-radius: var(--radio); background: var(--noche); color: var(--marfil); font-size: 14px; line-height: 1.25; text-decoration: none; }
 .descargas .icono { width: 28px; height: 28px; margin-right: 12px; color: var(--terracota-luz); }
 .descargas strong { font-size: 19px; }
-.android .para-windows { display: none; }
+.android .descargas .para-windows { display: none; }
+.android .bajar.para-windows { order: 1; }
 @media (max-width: 349px) { .descargas a { padding: 10px 8px; } .descargas .icono { margin-right: 8px; } }
 
 /* Plan */
@@ -439,7 +440,7 @@ h3 { font-size: 26px; font-weight: 700; line-height: 1.2; }
 .cartel h2 { color: var(--petroleo); font-size: 28px; outline: none; }
 .cartel p { margin-top: 8px; }
 .cartel .solo-android { display: none; }
-.android .cartel .solo-android { display: block; }
+.android .cartel:not(.para-pc) .solo-android { display: block; }
 .cartel fieldset { margin: 16px 0 0; padding: 0; border: 0; }
 .cartel legend { padding: 0; color: var(--petroleo); font-weight: 700; }
 .cartel label { display: flex; align-items: center; min-height: 44px; }
