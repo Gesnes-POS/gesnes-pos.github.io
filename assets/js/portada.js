@@ -7,7 +7,7 @@
   var APK = 'descargas/0.20.29/Gesnes.apk'
 
   // Sistema y peso según el aparato. En Android todo es para Android y los botones bajan la APK directamente;
-  // en iPhone y iPad tampoco se ofrece Windows: ese enlace es de github.com y allí abre la app de GitHub;
+  // en iPhone y iPad la de Windows se anuncia sin enlace: es de github.com y allí abre la app de GitHub;
   // en Windows hay un enlace a la otra. Si no se reconoce (Mac…), se queda el texto del HTML.
   function ponerNota() {
     var ua = navigator.userAgent
@@ -15,7 +15,16 @@
     var nota = document.getElementById('nota-descarga') // solo está en la portada
     // El iPad dice ser un Mac, pero los Mac no tienen pantalla táctil
     var iphone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
-    if (android || iphone) raiz.classList.add('sin-windows')
+    if (iphone) {
+      raiz.classList.add('iphone')
+      var exe = document.querySelector('.para-windows a[download]') // solo está en Descargar
+      if (exe) {
+        var aviso = document.createElement('p')
+        aviso.className = 'sin-enlace'
+        aviso.innerHTML = '<strong>Para bajarla, abre <span>gesnes-pos.github.io</span> en tu computadora.</strong>'
+        exe.parentNode.replaceChild(aviso, exe)
+      }
+    }
     if (android) {
       if (nota) nota.textContent = 'Android 9 o posterior · 19\u00a0MB'
       raiz.classList.add('android')
@@ -117,7 +126,7 @@
   // Para verla en el PC: abrir descargar.html#cartel y tocar una descarga.
   function prepararCartel() {
     var pregunta = location.protocol === 'file:' && location.hash === '#cartel'
-    var iphone = raiz.classList.contains('sin-windows') && !raiz.classList.contains('android')
+    var iphone = raiz.classList.contains('iphone')
     var cartel = document.createElement('form')
     cartel.className = 'cartel'
     cartel.setAttribute('role', 'dialog')

@@ -217,7 +217,7 @@ h3 { font-size: 26px; font-weight: 700; line-height: 1.2; }
 .descargas a { display: flex; align-items: center; min-height: 68px; padding: 10px 14px; border-radius: var(--radio); background: var(--noche); color: var(--marfil); font-size: 14px; line-height: 1.25; text-decoration: none; }
 .descargas .icono { width: 28px; height: 28px; margin-right: 12px; color: var(--terracota-luz); }
 .descargas strong { font-size: 19px; }
-.sin-windows .para-windows { display: none; }
+.android .para-windows { display: none; }
 @media (max-width: 349px) { .descargas a { padding: 10px 8px; } .descargas .icono { margin-right: 8px; } }
 
 /* Plan */
@@ -423,6 +423,8 @@ h3 { font-size: 26px; font-weight: 700; line-height: 1.2; }
 .bajar h2 { display: flex; align-items: center; margin-bottom: 8px; color: var(--petroleo); font-size: 34px; }
 .bajar h2 .icono { width: 32px; height: 32px; margin-right: 12px; }
 .bajar .boton { margin-top: 20px; font-size: 18px; }
+.bajar .sin-enlace { margin-top: 16px; }
+.sin-enlace span { white-space: nowrap; }
 .bajar .boton:focus, .avisos a:focus, .privacidad a:focus { outline-color: var(--petroleo); }
 .avisos { display: grid; grid-gap: 36px; gap: 36px; }
 .avisos h2, .privacidad h2 { display: flex; align-items: center; font-size: 26px; font-style: normal; font-weight: 700; line-height: 1.2; letter-spacing: 0; }
@@ -450,7 +452,7 @@ h3 { font-size: 26px; font-weight: 700; line-height: 1.2; }
 .cartel-botones :last-child { margin-left: 12px; border-color: var(--petroleo); background: transparent; color: var(--petroleo); }
 .cartel button:focus, .cartel a:focus, .cartel input:focus { outline: 3px solid var(--petroleo); outline-offset: 2px; }
 @media (min-width: 600px) { .pagina h1 { font-size: 60px; } }
-@media (min-width: 760px) { .bajadas, .avisos { grid-template-columns: 1fr 1fr; } .sin-windows .bajadas { grid-template-columns: minmax(0, 480px); } .bajar { padding: 28px; } }
+@media (min-width: 760px) { .bajadas, .avisos { grid-template-columns: 1fr 1fr; } .android .bajadas { grid-template-columns: minmax(0, 480px); } .bajar { padding: 28px; } }
 @media (min-width: 960px) { .pagina { padding: 128px 0 88px; } .pagina::before { height: 44px; background-size: 96px 44px; } .pagina h1 { font-size: 84px; } .pagina ~ .seccion { padding: 128px 0 112px; } }
 
 /* Tutoriales */
